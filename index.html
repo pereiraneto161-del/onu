@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Envio de Mensagens - ONU</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: #e0f2f1;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+    }
+    .container {
+      background: #fff;
+      padding: 20px;
+      border-radius: 12px;
+      box-shadow: 0 0 15px rgba(0,0,0,0.1);
+      max-width: 500px;
+      width: 100%;
+    }
+    input, select, button {
+      padding: 10px;
+      font-size: 16px;
+      margin: 5px 0;
+      width: 100%;
+    }
+    button {
+      background: #00796b;
+      color: white;
+      border: none;
+      cursor: pointer;
+    }
+    button:hover {
+      background: #004d40;
+    }
+  </style>
+</head>
+<body>
+
+<div class="container">
+  <h2>Enviar Mensagem Diplomática</h2>
+  <select id="pais">
+    <option value="🇧🇷 Brasil">🇧🇷 Brasil</option>
+    <option value="🇫🇷 França">🇫🇷 França</option>
+    <option value="🇨🇳 China">🇨🇳 China</option>
+  </select>
+  <input type="text" id="mensagem" placeholder="Digite sua mensagem" />
+  <button onclick="enviar()">Enviar</button>
+  <button><a href="discussao.html">Chat</a></button>
+</div>
+
+<script>
+  function enviar() {
+    const pais = document.getElementById('pais').value;
+    const texto = document.getElementById('mensagem').value.trim();
+    if (!texto) return;
+
+    const novaMensagem = {
+      pais,
+      texto,
+      hora: new Date().toLocaleString()
+    };
+
+    const mensagens = JSON.parse(localStorage.getItem('onu_mensagens') || '[]');
+    mensagens.push(novaMensagem);
+    localStorage.setItem('onu_mensagens', JSON.stringify(mensagens));
+
+    // Gatilho para outras abas
+    localStorage.setItem('onu_nova', Date.now());
+
+    document.getElementById('mensagem').value = '';
+  }
+</script>
+
+</body>
+</html>
