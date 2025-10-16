@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Discussão da ONU</title>
+  <style>
+    body {
+      font-family: 'Segoe UI', sans-serif;
+      background: #f1f8e9;
+      margin: 0;
+      padding: 0;
+    }
+
+    header {
+      background: #33691e;
+      color: white;
+      text-align: center;
+      padding: 20px;
+      font-size: 24px;
+    }
+
+    .feed {
+      max-width: 800px;
+      margin: 30px auto;
+      background: #fff;
+      padding: 20px;
+      border-radius: 12px;
+      box-shadow: 0 0 20px rgba(0,0,0,0.1);
+      min-height: 400px;
+    }
+
+    .mensagem {
+      display: flex;
+      margin-bottom: 20px;
+    }
+
+    .avatar {
+      font-size: 32px;
+      margin-right: 12px;
+    }
+
+    .conteudo {
+      background: #f9fbe7;
+      padding: 10px 15px;
+      border-radius: 10px;
+      flex: 1;
+    }
+
+    .conteudo .pais {
+      font-weight: bold;
+      color: #33691e;
+    }
+
+    .conteudo .hora {
+      font-size: 12px;
+      color: #888;
+      margin-top: 4px;
+    }
+
+    .conteudo .texto {
+      margin-top: 5px;
+    }
+
+    footer {
+      text-align: center;
+      padding: 20px;
+      font-size: 13px;
+      color: #999;
+    }
+  </style>
+</head>
+<body>
+
+<header>🕊️ Discussão da ONU em Tempo Real</header>
+
+<div class="feed" id="feed"></div>
+
+<footer>&copy; 2025 ONU Simulada</footer>
+
+<script>
+  const feed = document.getElementById('feed');
+
+  function carregarMensagens() {
+    const mensagens = JSON.parse(localStorage.getItem('onu_mensagens') || '[]');
+    feed.innerHTML = '';
+
+    mensagens.forEach(msg => {
+      const div = document.createElement('div');
+      div.className = 'mensagem';
+
+      div.innerHTML = `
+        <div class="avatar">${msg.pais.split(' ')[0]}</div>
+        <div class="conteudo">
+          <div class="pais">${msg.pais}</div>
+          <div class="texto">${msg.texto}</div>
+          <div class="hora">${msg.hora}</div>
+        </div>
+      `;
+
+      feed.appendChild(div);
+    });
+
+    feed.scrollTop = feed.scrollHeight;
+  }
+
+  // Carregar ao abrir
+  carregarMensagens();
+
+  // Escutar mensagens novas entre abas
+  window.addEventListener('storage', (event) => {
+    if (event.key === 'onu_nova') {
+      carregarMensagens();
+    }
+  });
+</script>
+
+</body>
+</html>
